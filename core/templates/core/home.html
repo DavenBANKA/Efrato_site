@@ -1,0 +1,859 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>EPL E.FRA.TO - École Franco-Togolaise</title>
+  <meta name="description" content="EPL E.FRA.TO, une école chaleureuse à Lomé, Togo, offrant une expérience éducative enrichissante pour chaque enfant.">
+  <meta name="keywords" content="EPL E.FRA.TO, école franco-togolaise, éducation, Lomé, Togo, maternelle, primaire, collège, lycée">
+  <meta name="author" content="EPL E.FRA.TO">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="{% static 'icon.png' %}" type="image/png">
+  <style>
+    /* Reset and Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Lora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.8;
+      color: #1a1a1a;
+      background: #f9fbfc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    body.menu-open {
+      overflow: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', serif;
+      color: #002855;
+    }
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+    h4 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    p {
+      margin-bottom: 1.3rem;
+      font-size: 1.1rem;
+    }
+
+    /* Header */
+    header {
+      background: rgba(0, 40, 85, 0.9);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    header.scrolled {
+      background: #002855;
+      transform: translateY(0);
+    }
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      font-family: 'Montserrat', serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s ease;
+    }
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }
+    .logo:hover {
+      color: #ffb107;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+    }
+    nav > ul {
+      display: flex;
+      list-style: none;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    nav > ul > li {
+      position: relative;
+    }
+    nav > ul > li > a {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.5rem 0.8rem;
+      transition: color 0.3s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    nav > ul > li > a:hover, nav > ul > li > a:focus {
+      color: #ffb107;
+      background: rgba(255, 177, 7, 0.1);
+      border-radius: 4px;
+      outline: none;
+    }
+    .dropdown > a::after {
+      content: '▼';
+      font-size: 0.7rem;
+      transition: transform 0.3s ease;
+    }
+    .dropdown:hover > a::after, .dropdown:focus-within > a::after {
+      transform: rotate(180deg);
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #003570;
+      min-width: 180px;
+      border-radius: 8px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .dropdown:hover .dropdown-content, .dropdown:focus-within .dropdown-content {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dropdown-content li {
+      list-style: none;
+    }
+    .dropdown-content a {
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .dropdown-content a:hover, .dropdown-content a:focus {
+      background: #ffb107;
+      color: #002855;
+      outline: none;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    .menu-toggle:hover, .menu-toggle:focus {
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('{% static "ecole1.png" %}') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 10rem 2rem;
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      animation: fadeIn 1.8s ease-in-out;
+    }
+    .hero h1 {
+      color: #fff;
+      margin-bottom: 1.8rem;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+    }
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #ffb107;
+      color: #002855;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover, .btn:focus {
+      background: #e89b00;
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      outline: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(0); }
+    }
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-in-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+    section {
+      background: #fff;
+      padding: 4rem;
+      margin-bottom: 4rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 177, 7, 0.05);
+      z-index: -1;
+    }
+
+    /* Features and Stories */
+    .features-grid, .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .feature-card, .story-card {
+      background: #f9fbfc;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover, .story-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    .feature-card img, .story-card img {
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .historical-highlight {
+      background: rgba(255, 177, 7, 0.1);
+      padding: 1.5rem;
+      border-left: 4px solid #ffb107;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+      background: #002855;
+      color: #fff;
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1444080748397-f442aa95c9e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: -1;
+    }
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+    .footer-content h3 {
+      color: #ffb107;
+      margin-bottom: 1rem;
+    }
+    .footer-content ul {
+      list-style: none;
+    }
+    .footer-content ul li {
+      margin-bottom: 0.5rem;
+    }
+    .footer-content a {
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+    .footer-content a:hover, .footer-content a:focus {
+      color: #ffb107;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+      .header-content {
+        padding: 0 1rem;
+      }
+      nav > ul {
+        gap: 0.6rem;
+      }
+      nav > ul > li > a {
+        font-size: 1rem;
+        padding: 0.5rem 0.6rem;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 1rem;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      nav {
+        display: none;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #fff;
+        padding: 1rem;
+        border-radius: 0 0 8px 8px;
+        animation: slideIn 0.3s ease forwards;
+      }
+      nav.active {
+        display: block;
+      }
+      nav > ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      nav > ul > li {
+        width: 100%;
+      }
+      nav > ul > li > a {
+        color: #002855;
+        padding: 0.75rem 1rem;
+        font-size: 1.1rem;
+      }
+      .dropdown-content {
+        position: static;
+        background: #f9fbfc;
+        box-shadow: none;
+        border-radius: 0;
+        margin-left: 1rem;
+        transform: none;
+        opacity: 1;
+        display: none;
+      }
+      .dropdown.active .dropdown-content {
+        display: block;
+      }
+      .dropdown-content {
+        grid-template-columns: 1fr;
+      }
+      .features-grid, .stories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.9rem;
+      }
+      h2 {
+        font-size: 1.7rem;
+      }
+      h4 {
+        font-size: 1.3rem;
+      }
+      .btn {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+      section {
+        padding: 2rem;
+      }
+      .logo {
+        font-size: 1.8rem;
+      }
+      .menu-toggle {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+  <header role="banner">
+    <div class="header-content">
+      <a href="{% url 'accueil' %}" class="logo">
+        <img src="{% static 'icon.png' %}" alt="Logo EPL E.FRA.TO">
+        EPL E.FRA.TO
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <nav role="navigation" aria-label="Menu principal">
+        <ul>
+          <li><a href="{% url 'accueil' %}#accueil" tabindex="0" aria-current="page">Accueil</a></li>
+          <li><a href="{% url 'about' %}#about" tabindex="0" aria-current="page">À Propos</a></li>
+          <li class="dropdown">
+            <a href="{% url 'accueil' %}#programmes" tabindex="0" aria-haspopup="true" aria-expanded="false">Programmes</a>
+            <ul class="dropdown-content">
+              <li><a href="{% url 'accueil' %}#maternelle" tabindex="0">Maternelle</a></li>
+              <li><a href="{% url 'accueil' %}#primaire" tabindex="0">Primaire</a></li>
+              <li><a href="{% url 'accueil' %}#college" tabindex="0">Collège</a></li>
+              <li><a href="{% url 'accueil' %}#lycee" tabindex="0">Lycée</a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'blog' %}" tabindex="0">Blog</a></li>
+          <li><a href="{% url 'inscription' %}" tabindex="0">Inscription</a></li>
+           <li class="dropdown">
+            <a href="{% url 'accueil' %}#ressources" tabindex="0" aria-haspopup="true" aria-expanded="false">Programmes</a>
+            <ul class="dropdown-content">
+              <li><a href="{% url 'accueil' %}#equipe-pedagogique" tabindex="0">Equipe pedagogique</a></li>
+              <li><a href="{% url 'accueil' %}#bibliotheque" tabindex="0">Bibliotheque</a></li>
+              <li><a href="{% url 'accueil' %}#salle-informatique" tabindex="0">Salle informatique</a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'accueil' %}#contact" tabindex="0">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil" role="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Bienvenue à EPL E.FRA.TO</h1>
+        <p>Une école chaleureuse qui offre une expérience éducative enrichissante. Nous accompagnons chaque enfant à son meilleur niveau et sommes attentifs à ses besoins et projets.</p>
+        <a href="{% url 'inscription' %}" class="btn">Inscrivez-vous dès aujourd'hui</a>
+      </div>
+    </section>
+
+    <section id="histoire" class="fade-in-section" aria-labelledby="histoire-title">
+      <h2 id="histoire-title">Notre Histoire</h2>
+      <div class="historical-highlight">
+        <p>Elle commence en 2000 avec la recherche d’un terrain en banlieue de Lomé. Nos faibles moyens nous amènent dans un quartier qui porte le nom de son marché : Zossimé. La première pierre est posée en 2001 et l’école ouvre en 2003.</p>
+      </div>
+      <p>Nos premiers élèves viennent majoritairement du camp de gardiens de circonscription. Le quartier est en plein essor. L’ouverture de l’école fut une belle opportunité pour les parents. Aujourd’hui, la population a été multipliée par 10. Notre aventure se poursuit et le complexe scolaire va de la Maternelle à la classe de Terminale.</p>
+    </section>
+
+    <section id="mission" class="fade-in-section" aria-labelledby="mission-title">
+      <h2 id="mission-title">Notre Mission</h2>
+      <p>Notre mission a une portée éducative. Elle participe de multiples enjeux et défis de l’Afrique : l’accès à une éducation de qualité pour le développement social, économique et humain du continent. Nous tenons plus particulièrement à l’éducation des jeunes filles. Notre objectif est de participer à atténuer l’inégalité du genre.</p>
+    </section>
+
+    <section id="specificites" class="fade-in-section" aria-labelledby="specificites-title">
+      <h2 id="specificites-title">Nos Spécificités</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h4>Pédagogie Innovante</h4>
+          <p>Une approche pédagogique innovante avec des méthodes comme Singapour pour les mathématiques.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Équipe Dévouée</h4>
+          <p>Des enseignants passionnés et une équipe engagée pour la réussite de chaque enfant.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Cadre Stimulant</h4>
+          <p>Un environnement de travail motivant et chaleureux pour les élèves.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Accompagnement Personnalisé</h4>
+          <p>Un suivi adapté aux besoins individuels de chaque enfant.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Collaboration avec les Parents</h4>
+          <p>Une partenariat actif avec les parents pour garantir la réussite scolaire.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Blog Éducatif</h4>
+          <p>Un site internet avec un blog proposant des ressources pour élèves, parents et enseignants.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="maternelle" class="fade-in-section" aria-labelledby="maternelle-title">
+      <h2 id="maternelle-title">Maternelle</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'ci1.png' %}" alt="Enfants en maternelle">
+          <h4>Présentation</h4>
+          <p>La maternelle accueille les enfants de 3 à 5 ans. Mme SABI, enseignante diplômée, assure la direction. Elle est assistée par une éducatrice de jeunes enfants et une aide ménagère. La cantine restaure à midi les enfants dont les deux parents travaillent.</p>
+          <p>Cette année, la maternelle compte 13 enfants en Ci1 et 47 en Ci2. Un projet de construction de la maternelle est en cours. Sa réalisation permettra un meilleur accueil des tout petits.</p>
+          <p>La maternelle est dotée de matériel et d’outils pédagogiques expédiés de France. La démarche d’initiation aux sciences se fait par l’observation et l’activité manuelle (mains à la pâte). Les jeux de motricité fine se font aussi bien en classe que dans la cour de l’école. Les ateliers d’expression orale, de lecture d’histoires, de contes et de poésie permettent le développement et la maîtrise du langage.</p>
+        </div>
+        <div class="story-card">
+          <img src="{% static 'ci2.png' %}" alt="Activités mathématiques en maternelle">
+          <h4>Méthode Singapour</h4>
+          <p>À la rentrée 2022-2023, nous avons introduit, pour l’apprentissage des mathématiques, la méthode Singapour. Celle-ci est mondialement connue pour sa pertinence et son efficacité. Les jeux et les activités mathématiques en groupe sont privilégiés.</p>
+          <p>Le sens logique est développé à travers les jeux mathématiques et l’initiation à la programmation que sont : les jeux de position, les jeux de labyrinthe, les jeux de direction et d’orientation, les activités et exercices de dénombrement, de décomposition, d’association.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="primaire" class="fade-in-section" aria-labelledby="primaire-title">
+      <h2 id="primaire-title">Primaire</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'primaire.png' %}" alt="Élèves du primaire">
+          <h4>Présentation</h4>
+          <p>Le primaire est constitué de deux cycles : les apprentissages fondamentaux (CPI à CEI) et le cycle de consolidation (CEII à CMII), sanctionné par le Certificat d’Étude du Premier Degré (CEPD).</p>
+          <p>Le primaire compte environ 340 élèves. L’EPL Efrato obtient d’excellents résultats depuis la présentation des premiers élèves à cet examen. Les enseignants, sous la direction de M. AHIM, renforcent les compétences en langue. Les élèves sont encouragés à la lecture avec une bibliothèque jeunesse à disposition.</p>
+        </div>
+        <div class="story-card">
+          <h4>Nouveautés 2022</h4>
+          <p>Les élèves suivent les cours dans des préfabriqués en attendant la construction du nouveau bâtiment. À la rentrée 2022, nous avons créé un poste supplémentaire d’enseignant pour renforcer le cycle des apprentissages fondamentaux, garantissant que tous les élèves sachent lire et écrire à la fin de ce cycle.</p>
+          <p>Nous avons introduit la méthode Singapour en mathématiques au CPII et CEI, avec une extension progressive au cycle de consolidation. Nous renforçons la formation des enseignants pour une meilleure efficacité et appliquons la méthode A.P.C. dans les autres matières pour améliorer la réussite en langues.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="college" class="fade-in-section" aria-labelledby="college-title">
+      <h2 id="college-title">Collège</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'college1.png' %}" alt="Élèves du collège">
+          <h4>Présentation</h4>
+          <p>Le collège accueille depuis la rentrée 2022-2023, 230 élèves de la 6ème à la 3ème. Nous prenons en compte les besoins de chaque élève, en nous appuyant sur ses difficultés, ses capacités et ses potentiels.</p>
+          <p>En classe de 3ème, nous préparons les élèves au BEPC avec des ateliers de soutien dès la rentrée en Français, Mathématiques, Anglais et Sciences physiques. Une bibliothèque équipée offre une large sélection de livres scolaires, annales, romans et bandes dessinées.</p>
+        </div>
+        <div class="story-card">
+          <h4>Projets</h4>
+          <p>Une salle informatique est en cours d’aménagement et d’équipement. Nous envisageons de mettre en place un atelier de lecture, d’écriture et de poésie/slam, un club de conversation en anglais, et une équipe de football féminine et masculine.</p>
+          <p>D’autres projets sont en cours de maturation. Nous encourageons les parents à collaborer étroitement avec les enseignants et à formuler leurs attentes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lycee" class="fade-in-section" aria-labelledby="lycee-title">
+      <h2 id="lycee-title">Lycée</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'lycee1.png' %}" alt="Lycée EPL Efrato">
+          <h4>Présentation</h4>
+          <p>Le Lycée, créé grâce à l’insistance des parents et la volonté des enseignants, accueille les élèves de la Seconde à la Terminale. Le bâtiment du Lycée sera achevé en 2023. Actuellement, nous proposons les séries A4 et D, avec un projet d’ouverture des séries C d’ici 3 ans.</p>
+          <p>Le Lycée compte 169 élèves et peut accueillir jusqu’à 100 élèves supplémentaires.</p>
+        </div>
+        <div class="story-card">
+          <img src="{% static 'image2.png' %}" alt="Ateliers scientifiques au lycée">
+          <h4>Renforcement Scientifique</h4>
+          <p>En Première et Terminale D, nous renforçons le niveau des élèves dans les matières scientifiques avec des ateliers de mise à niveau. Nous portons une attention particulière aux langues et aux sciences pour préparer les élèves au Bac.</p>
+        </div>
+      </div>
+    </section>
+     <!-- Nouvelle section : Réussir sa scolarité -->
+    <section id="reussir-scolarite" class="fade-in-section" aria-labelledby="reussir-scolarite-title">
+      <h2 id="reussir-scolarite-title">Réussir sa Scolarité</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'image3.png' %}" alt="Élève travaillant à EPL Efrato">
+          <h4>Une Place pour Tous, l’Excellence pour Chacun</h4>
+          <p>Cette page s’adresse à tous les élèves inscrits à Efrato ou qui ont l’intention de le faire. Prends le temps de lire cette page. Tu auras une idée de ce que Efrato peut t’apporter.</p>
+          <p>Notre objectif est de développer ton esprit critique et d’accroître tes chances d’embrasser les formations d’excellence après le BAC au Togo ou à l’étranger.</p>
+          <p><strong>Un accompagnement personnalisé et des ateliers de soutien :</strong> À la rentrée, tu fais le point avec tes enseignants. C’est important de savoir où tu en es pour repérer tes points forts et tes besoins. Ton professeur principal construit un programme d’aide. Chaque semaine, en fonction de ton niveau, les enseignants te proposent des exercices dans les matières fondamentales : Français, Anglais, Mathématiques, Physique et Chimie.</p>
+          <p>En classe de Première et Terminale, les enseignants finissent leur programme plus tôt. Ils t’accompagnent dans ton organisation et tes révisions pour que tu sois plus efficace. Tes professeurs t’aident à progresser et à prendre confiance en toi. C’est la condition pour réussir ton projet d’orientation scolaire, universitaire et de vie.</p>
+        </div>
+        <div class="story-card">
+          <h4>Tu n’es Jamais Seul(e)</h4>
+          <p>Le travail en groupe est un des piliers de notre accompagnement. La coopération permet d’aider, de s’entraider, de se « tutorer ». Cette façon de travailler permet d’avancer plus vite et plus efficacement. C’est important de partager ton savoir avec les autres.</p>
+        </div>
+        <div class="story-card">
+          <h4>Des Ressources pour t’Aider à Progresser</h4>
+          <p>Nous disposons d’une bibliothèque équipée qui constitue une ressource nécessaire pour ta formation. Nous t’invitons à venir la découvrir.</p>
+          <p>Notre site internet regorge de conseils utiles et des ressources sur lesquelles tu pourras t’appuyer.</p>
+          <p><strong>Projets en cours :</strong></p>
+          <ul>
+            <li>Équipement de la salle informatique avec l’achat de nouveaux ordinateurs.</li>
+            <li>Projection de documentaires et films pour renforcer ta culture générale.</li>
+            <li>Création d’une équipe de football masculine et féminine.</li>
+            <li>Groupe de conversation en Anglais.</li>
+            <li>Thé Philosophes.</li>
+            <li>Atelier informatique pour apprendre à programmer avec SCRATCH.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nouvelle section : Équipe pédagogique -->
+    <section id="equipe-pedagogique" class="fade-in-section" aria-labelledby="equipe-pedagogique-title">
+      <h2 id="equipe-pedagogique-title">Équipe Pédagogique</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'equipe1.png' %}" alt="Équipe pédagogique d’EPL Efrato">
+          <h4>Notre Équipe</h4>
+          <p>L’équipe est composée de 23 adultes dont quatre directeurs. Elle est constituée d’enseignants et d’éducateurs.</p>
+          <p><strong>Mme SABI</strong> est responsable du cycle des apprentissages premiers. Elle est assistée par deux éducatrices.</p>
+          <p><strong>M. AHIM</strong>, directeur du primaire, encadre les enseignants du CP au CMI. Il assure, lui-même, les enseignements au cours moyen deuxième année. Un enseignant volant vient en renfort notamment au cycle des apprentissages fondamentaux.</p>
+          <p><strong>M. DONKOR</strong> dirige le collège et assure lui-même les cours de S.V.T. en classe de troisième. Certains enseignants interviennent uniquement au collège. D’autres dispensent l’enseignement de leur matière au collège et au Lycée.</p>
+          <p><strong>M. Faré Pondikpa TCHAPO</strong> est le Censeur du Lycée. Il enseigne l’Allemand en Classes littéraires (A4).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nouvelle section : Bibliothèque -->
+    <section id="bibliotheque" class="fade-in-section" aria-labelledby="bibliotheque-title">
+      <h2 id="bibliotheque-title">Bibliothèque</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'biblio1.png' %}" alt="Bibliothèque d’EPL Efrato">
+          <h4>Un Espace pour Apprendre</h4>
+          <p>La bibliothèque d’EPL E.FRA.TO est un lieu calme et accueillant, conçu pour encourager la lecture et la recherche. Équipée de milliers de livres, allant des manuels scolaires aux romans jeunesse, elle offre un accès à une vaste gamme de ressources pour tous les niveaux, de la maternelle au lycée.</p>
+        </div>
+        <div class="story-card">
+          <img src="{% static 'biblio2.png' %}" alt="Élèves lisant à la bibliothèque">
+          <h4>Activités Culturelles</h4>
+          <p>Nous organisons régulièrement des ateliers de lecture, des clubs de poésie, et des séances de contes pour stimuler l’imagination des élèves. La bibliothèque est également un espace où les élèves peuvent travailler en groupe ou consulter des ressources numériques via nos tablettes éducatives.</p>
+        </div>
+        <div class="story-card">
+          <img src="{% static 'biblio3.png' %}" alt="Ressources numériques en bibliothèque">
+          <h4>Accès aux Ressources Numériques</h4>
+          <p>En plus des livres physiques, notre bibliothèque propose des abonnements à des plateformes éducatives en ligne, permettant aux élèves d’accéder à des cours interactifs, des vidéos pédagogiques, et des exercices pour renforcer leurs compétences dans toutes les matières.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nouvelle section : Salle informatique -->
+    <section id="salle-informatique" class="fade-in-section" aria-labelledby="salle-informatique-title">
+      <h2 id="salle-informatique-title">Salle Informatique</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="{% static 'info1.png' %}" alt="Salle informatique d’EPL Efrato">
+          <h4>Un Environnement Technologique Moderne</h4>
+          <p>Notre salle informatique est équipée d’ordinateurs récents, offrant aux élèves un accès à des outils numériques pour soutenir leur apprentissage. Que ce soit pour des recherches en ligne, des cours d’informatique, ou des projets collaboratifs, cet espace est conçu pour préparer les élèves au monde numérique.</p>
+        </div>
+        <div class="story-card">
+          <img src="{% static 'info2.png' %}" alt="Élèves programmant à EPL Efrato">
+          <h4>Apprendre à Programmer</h4>
+          <p>Nous proposons des ateliers d’initiation à la programmation avec des outils comme SCRATCH, qui permettent aux élèves de développer leur logique et leur créativité. Ces ateliers sont ouverts à tous les niveaux, du primaire au lycée, et visent à préparer les élèves aux métiers de demain.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="blog" class="fade-in-section" aria-labelledby="blog-title">
+      <h2 id="blog-title">Notre Blog</h2>
+      <p>Découvrez notre blog pour des ressources éducatives, des informations et des conseils pour les élèves, les parents et les enseignants.</p>
+      <a href="{% url 'blog' %}" class="btn">Visiter le blog</a>
+    </section>
+
+    <section id="contact" class="fade-in-section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contactez-Nous</h2>
+      <p>Rejoignez la famille EPL E.FRA.TO. Contactez-nous pour planifier une visite ou poser vos questions.</p>
+      <div class="contact-info">
+        <p><strong>Adresse :</strong> Zossimé, Lomé, Togo</p>
+        <p><strong>Téléphone :</strong> <a href="tel:+22871106709">+228 71 10 67 09</a></p>
+        <p><strong>Heures d’ouverture :</strong> Lundi - Vendredi, 8h00 - 17h00</p>
+      </div>
+      <a href="{% url 'inscription' %}" class="btn">Commencer l’inscription</a>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-content">
+      <div>
+        <h3>EPL E.FRA.TO</h3>
+        <p>Une école chaleureuse formant les leaders de demain à Lomé, Togo.</p>
+      </div>
+      <div>
+        <h3>Liens Rapides</h3>
+        <ul>
+          <li><a href="{% url 'accueil' %}#programmes">Programmes</a></li>
+          <li><a href="{% url 'blog' %}">Blog</a></li>
+          <li><a href="{% url 'inscription' %}">Inscription</a></li>
+          <li><a href="{% url 'accueil' %}#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+22871106709">+228 71 10 67 09</a></li>
+
+          <li>Zossimé, Lomé, Togo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EPL E.FRA.TO - Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in animation on scroll
+    const sections = document.querySelectorAll('.fade-in-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(section => observer.observe(section));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    const dropdowns = document.querySelectorAll('.dropdown > a');
+
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', !isExpanded);
+      nav.classList.toggle('active');
+      menuToggle.innerHTML = isExpanded ? '☰' : '✕';
+    });
+
+    // Dropdown toggle for mobile
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const parent = dropdown.parentElement;
+          const isActive = parent.classList.contains('active');
+          document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+          if (!isActive) {
+            parent.classList.add('active');
+            dropdown.setAttribute('aria-expanded', 'true');
+          } else {
+            dropdown.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768 && !nav.contains(e.target) && !menuToggle.contains(e.target)) {
+        nav.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '☰';
+        document.querySelectorAll('.dropdown').forEach(d => {
+          d.classList.remove('active');
+          d.querySelector('a').setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

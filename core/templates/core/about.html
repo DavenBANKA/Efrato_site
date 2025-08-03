@@ -1,0 +1,403 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>À Propos - EPL E.FRA.TO</title>
+  <meta name="description" content="Découvrez l’histoire, les missions et les valeurs d’EPL E.FRA.TO, une école franco-togolaise à Lomé, Togo.">
+  <meta name="keywords" content="EPL E.FRA.TO, à propos, école franco-togolaise, Lomé, Togo, éducation">
+  <meta name="author" content="EPL E.FRA.TO">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="{% static 'icon.png' %}" type="image/png">
+  <style>
+    /* Reset and Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Lora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.8;
+      color: #1a1a1a;
+      background: #f9fbfc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', serif;
+      color: #002855;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    p {
+      margin-bottom: 1.3rem;
+      font-size: 1.1rem;
+    }
+    ul {
+      margin-bottom: 1.3rem;
+      padding-left: 1.5rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Header */
+    header {
+      background: rgba(0, 40, 85, 0.9);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      font-family: 'Montserrat', serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }
+    .logo:hover {
+      color: #ffb107;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+    }
+    nav ul li a {
+      color: #fff;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a:focus {
+      color: #ffb107;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      margin: 6rem auto 4rem;
+      padding: 0 2rem;
+    }
+    section {
+      background: #fff;
+      padding: 3rem;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .story-card {
+      margin-bottom: 2rem;
+    }
+    .story-card img {
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 1rem;
+    }
+    th, td {
+      border: 1px solid #e0e0e0;
+      padding: 1rem;
+      text-align: left;
+    }
+    th {
+      background: #002855;
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) {
+      background: #f9fbfc;
+    }
+    tr:hover {
+      background: rgba(255, 177, 7, 0.1);
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      background: #ffb107;
+      color: #002855;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .btn:hover, .btn:focus {
+      background: #e89b00;
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #002855;
+      color: #fff;
+      padding: 2rem;
+      text-align: center;
+    }
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .footer-content a {
+      color: #ffb107;
+    }
+    .footer-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      section {
+        padding: 2rem;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      table {
+        font-size: 0.8rem;
+      }
+      th, td {
+        padding: 0.5rem;
+      }
+      .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header role="banner">
+    <div class="header-content">
+      <a href="{% url 'accueil' %}" class="logo">
+        <img src="{% static 'icon.png' %}" alt="Logo EPL E.FRA.TO">
+        EPL E.FRA.TO
+      </a>
+
+    </div>
+  </header>
+
+  <main role="main">
+    <section aria-labelledby="about-title">
+      <h1 id="about-title">À Propos d’EPL E.FRA.TO</h1>
+      <h2>Une École pour Devenir Quelqu’un</h2>
+      <p>Amener votre enfant à son meilleur niveau en fonction de ses aptitudes, de sa motivation et de son projet d’orientation.</p>
+
+      <div class="story-card">
+        <h3>1. La Maturation d’une Idée et la Réalisation de Notre Projet</h3>
+        <img src="{% static 'fonda.png' %}" alt="Fondation d’EPL E.FRA.TO">
+        <p>« La meilleure façon de prédire l’avenir est de le créer » – Abraham Lincoln</p>
+        <p>Je suis l’aîné d’une famille nombreuse. Mon père, fils d’agriculteurs analphabètes et seul enfant de son village à être scolarisé dans les années 40, a eu un parcours exceptionnel. Grâce à lui, j’ai acquis, très tôt, la conscience de l’intérêt collectif. Il a été mon modèle et m’a servi de boussole. La maîtrise, très jeune, de la lecture m’a permis de voyager et m’approprier des pans de la culture française.</p>
+        <p>Je suis arrivé en France après mon Bac et retourne souvent au Togo, mon pays d’origine. Nous passons, ma femme, mes enfants et moi, nos vacances au Togo, quelques étés. Pour aller à la rencontre de mes oncles, nous traversons le Togo du Sud au nord. À travers ces périples, nous étions saisis du peu de moyens pour l’enseignement. La redécouverte des abris et des troncs d’arbres comme siège pour les écoliers a provoqué une prise de conscience. Le contraste avec les moyens que dispose le jeune Français était encore saisissant. S’est posée la question de notre participation au développement.</p>
+        <p>Comme Nelson Mandela, nous sommes convaincus que : <em>L’éducation est l’arme la plus puissante que l’on puisse utiliser pour changer le monde.</em></p>
+        <p>Comment pouvions-nous modestement contribuer à l’éducation et à la formation de jeunes Togolais ? Allait donc commencer en 2000 la maturation d’un projet d’ouverture d’une école dans la banlieue de Lomé. Ma femme, originaire de Lisieux, et moi avions donc acheté un terrain à Zossimé.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>2. Atteindre le Succès Nécessite de Rassembler les Forces</h3>
+        <p>Nous partagions à notre retour cette intention avec des parents et amis. La tante de ma femme, sœur Stéphane Boullanger, nous apporte un soutien financier pour démarrer notre projet. Elle nous mettra en lien également avec le Collège Notre Dame de Lisieux.</p>
+        <p>L’établissement sera notre partenaire pendant 5 ans. Il contribuera à l’équipement en matériel pédagogique et à la scolarisation des jeunes filles. Celles issues de familles défavorisées verront une prise en charge de leur frais de scolarité. Nous décidons de créer l’association en septembre 2003.</p>
+        <p>La dénomination <em>Écoles Franco-Togolaises</em> marque cette volonté d’inscrire le projet dans une aventure entre des acteurs français et un Franco-Togolais. Nous définissons les statuts et déclarons l’association. Sur recommandation des autorités, nous enregistrons notre association auprès de l’Administration Togolaise.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>3. La Création de l’Association et la Définition de Ses Missions</h3>
+        <p>L’association Efrato (École Franco-Togolaise) est déclarée à la préfecture de Lisieux.</p>
+        <p><strong>Missions :</strong></p>
+        <ul>
+          <li>Construire des bâtiments scolaires au Togo.</li>
+          <li>Offrir un enseignement de qualité aux jeunes Togolais de la maternelle au lycée.</li>
+          <li>Soutenir l’équipe pédagogique des écoles par la collecte de matériel.</li>
+          <li>Former les enseignants.</li>
+          <li>Fournir un équipement informatique.</li>
+          <li>Créer, équiper et gérer des bibliothèques.</li>
+          <li>Promouvoir la scolarité des jeunes filles.</li>
+          <li>Assurer la gestion financière et l’audit des établissements créés.</li>
+        </ul>
+        <p>Les travaux démarrent en 2004 et les jalons seront posés au fur et à mesure. Comme le dit un proverbe chinois : <em>N’ayez pas peur d’avancer doucement mais de rester immobile.</em></p>
+        <p>Très vite, les premières classes ouvrent en 2005 et accueillent les enfants de la maternelle et du primaire. En 2008, l’extension du bâtiment permet d’ouvrir les classes de la 6ème à la 3ème. En 2016, sur la demande insistante des parents, nous lançons la construction d’un nouveau bâtiment pour l’ouverture du lycée. Celui-ci, en cours de finition, accueille et accompagne les élèves à l’obtention du BAC général (séries littéraires A4 et scientifique D).</p>
+        <p>Nous accueillons les enfants dans leur diversité et singularité. Chaque enfant est unique. Notre démarche est de faire émerger le meilleur de votre enfant. Nous l’accompagnons en articulant notre travail autour de l’autonomie, de la coopération, de l’émancipation et d’une bonne orientation.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>4. L’Évolution du Projet et Nos Fondements Éducatifs et Pédagogiques</h3>
+        <h4>4.1 L’Autonomie : Révéler à l’Enfant Sa Capacité d’Action</h4>
+        <p>Elle commence dès la maternelle avec les premiers apprentissages. Ceux-ci ont pour objectif d’aider l’enfant à se détacher des parents et à affirmer sa personnalité en tant qu’individu. Nous développons et renforçons cette autonomie en fonction de l’âge et du niveau. Nous sommes attentifs au rythme de l’enfant et à ses besoins en fonction de son âge.</p>
+        <p>La singularité de votre enfant se déploiera dans cette autonomie, mais aussi dans l’entraide et le travail en groupe. Donc, de sa capacité à coopérer.</p>
+
+        <h4>4.2 La Coopération : Une Démarche Citoyenne</h4>
+        <p>Nous formons une communauté éducative complémentaire et œuvrons ensemble à la réussite de nos élèves. Nous éduquons vos enfants à s’entraider, à se respecter mutuellement. Chaque élève partage son savoir et participe à la réussite collective du groupe.</p>
+        <p>Les sciences de l’éducation ont démontré que les organisations coopératives permettent aux élèves de trouver plus rapidement une solution à un problème. Donc de gagner en efficacité. Notre objectif est de former les citoyens de demain capables de travailler ensemble malgré leurs différences.</p>
+
+        <h4>4.3 Leur Émancipation : Notre Priorité</h4>
+        <p>L’éducation et la formation permettent l’émancipation. Nous sommes très attachés à celles des jeunes filles. L’institution met tout en œuvre pour leur garantir une meilleure réussite scolaire. Nous leur apprenons à s’affirmer et à tenir leur place. Nous tenons à ce qu’elles trouvent leur voie et acquièrent plus tard leur indépendance, notamment financière.</p>
+        <p>S’émanciper, c’est aussi faire des choix. Nous vous accompagnons dans votre processus de décision.</p>
+
+        <h4>4.4 Son Orientation : Un Moment Difficile, Ne Restez Pas Seul(e)s, Contactez-Nous</h4>
+        <p>Toutes les filières mènent à l’excellence !</p>
+        <p>Nous disposons de filières (littéraire A4 et scientifique D). Le choix de la série se fait en classe de troisième. Pour accéder à la seconde A4, l’élève devra avoir une moyenne supérieure ou égale à 12 en Français et en Anglais. En seconde D, la moyenne doit être supérieure à 12 dans deux des trois matières suivantes : Mathématiques, Physique, SVT.</p>
+        <p>Nous prévoyons de créer la série C à la rentrée 2025-2026. Les élèves ayant fait les quatre années de leur scolarité à Efrato seront prioritaires pour y accéder.</p>
+
+        <h4>4.5 Nos Résultats Scolaires 2022-2023</h4>
+        <table role="grid" aria-describedby="resultats-description">
+          <caption id="resultats-description">Résultats scolaires 2022-2023</caption>
+          <thead>
+            <tr>
+              <th scope="col">Diplôme</th>
+              <th scope="col">Inscrits</th>
+              <th scope="col">Présents</th>
+              <th scope="col">Admis</th>
+              <th scope="col">Pourcentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CEPD</td>
+              <td>53</td>
+              <td>53</td>
+              <td>53</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>BEPC</td>
+              <td>60</td>
+              <td>60</td>
+              <td>54</td>
+              <td>90%</td>
+            </tr>
+            <tr>
+              <td>BAC I A4</td>
+              <td>38</td>
+              <td>38</td>
+              <td>37</td>
+              <td>97,36%</td>
+            </tr>
+            <tr>
+              <td>BAC I D</td>
+              <td>26</td>
+              <td>26</td>
+              <td>19</td>
+              <td>73,07%</td>
+            </tr>
+            <tr>
+              <td>BAC II A4</td>
+              <td>28</td>
+              <td>28</td>
+              <td>28</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>BAC II D</td>
+              <td>23</td>
+              <td>23</td>
+              <td>21</td>
+              <td>91,30%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="story-card">
+        <h3>5. Le Président de l’Association</h3>
+        <p>Le président de l’association Efrato, dont l’identité reste guidée par une vision collective, continue de porter le projet avec engagement. Fort de son expérience personnelle et de ses racines franco-togolaises, il œuvre pour que chaque enfant ait accès à une éducation de qualité, en s’appuyant sur les valeurs de solidarité et d’excellence.</p>
+      </div>
+
+      <div class="story-card">
+        <h3>6. Nos Projets</h3>
+        <p>Nous poursuivons notre développement avec plusieurs projets ambitieux :</p>
+        <ul>
+          <li>Achèvement du bâtiment du lycée pour accueillir davantage d’élèves.</li>
+          <li>Équipement d’une salle informatique avec des ordinateurs modernes.</li>
+          <li>Création d’une équipe de football masculine et féminine.</li>
+          <li>Mise en place d’un groupe de conversation en anglais.</li>
+          <li>Organisation d’ateliers philosophiques (« Thé Philosophes »).</li>
+          <li>Introduction d’ateliers d’informatique pour apprendre à programmer avec SCRATCH.</li>
+          <li>Renforcement de la bibliothèque avec des ressources numériques.</li>
+        </ul>
+      </div>
+
+      <a href="{% url 'accueil' %}" class="btn">Retour à l’accueil</a>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-content">
+      <p>© 2025 EPL E.FRA.TO - Tous droits réservés. | <a href="tel:+22871106709">+228 71 10 67 09</a> </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,485 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Inscription - EPL E.FRA.TO</title>
+  <meta name="description" content="Inscrivez-vous à EPL E.FRA.TO, une école franco-togolaise à Lomé, Togo. Consultez les frais de scolarité 2025-2026, le règlement intérieur et la politique de confidentialité.">
+  <meta name="keywords" content="EPL E.FRA.TO, inscription, frais de scolarité, règlement intérieur, Lomé, Togo">
+  <meta name="author" content="EPL E.FRA.TO">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="{% static 'icon.png' %}" type="image/png">
+  <style>
+    /* Reset and Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Lora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.8;
+      color: #1a1a1a;
+      background: #f9fbfc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', serif;
+      color: #002855;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    p {
+      margin-bottom: 1.3rem;
+      font-size: 1.1rem;
+    }
+    ul {
+      margin-bottom: 1.3rem;
+      padding-left: 1.5rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Header */
+    header {
+      background: rgba(0, 40, 85, 0.9);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 1.5rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      font-family: 'Montserrat', serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }
+    .logo:hover {
+      color: #ffb107;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+    }
+    nav ul li a {
+      color: #fff;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a:focus {
+      color: #ffb107;
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #fff;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+      border-radius: 8px;
+      top: 100%;
+      left: 0;
+    }
+    .dropdown-content li {
+      list-style: none;
+    }
+    .dropdown-content li a {
+      color: #002855;
+      padding: 0.5rem 1rem;
+      display: block;
+      transition: background 0.3s ease;
+    }
+    .dropdown-content li a:hover {
+      background: rgba(255, 177, 7, 0.1);
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      margin: 6rem auto 4rem;
+      padding: 0 2rem;
+    }
+    section {
+      background: #fff;
+      padding: 3rem;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 1rem;
+    }
+    th, td {
+      border: 1px solid #e0e0e0;
+      padding: 1rem;
+      text-align: left;
+    }
+    th {
+      background: #002855;
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) {
+      background: #f9fbfc;
+    }
+    tr:hover {
+      background: rgba(255, 177, 7, 0.1);
+    }
+    caption {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #002855;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      background: #ffb107;
+      color: #002855;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .btn:hover, .btn:focus {
+      background: #e89b00;
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #002855;
+      color: #fff;
+      padding: 2rem;
+      text-align: center;
+    }
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .footer-content a {
+      color: #ffb107;
+    }
+    .footer-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+      th, td {
+        padding: 0.8rem;
+      }
+      section {
+        padding: 2rem;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        background: #f9fbfc;
+      }
+    }
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      table {
+        font-size: 0.8rem;
+      }
+      th, td {
+        padding: 0.5rem;
+      }
+      .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header role="banner">
+    <div class="header-content">
+      <a href="{% url 'accueil' %}" class="logo">
+        <img src="{% static 'icon.png' %}" alt="Logo EPL E.FRA.TO">
+        EPL E.FRA.TO
+      </a>
+
+    </div>
+  </header>
+
+  <main role="main">
+    <section aria-labelledby="inscription-title">
+      <h1 id="inscription-title">Inscription à EPL E.FRA.TO</h1>
+      <p>Rejoignez notre communauté éducative à Lomé, Togo, et offrez à votre enfant une éducation de qualité. Vous trouverez, ci-dessous, le tableau récapitulatif des frais de scolarité pour l’année 2025-2026, ainsi que le règlement intérieur et notre politique de confidentialité.</p>
+
+      <h2>Frais de Scolarité 2025-2026</h2>
+      <table role="grid" aria-describedby="frais-description">
+        <caption id="frais-description">Frais de scolarité 2025-2026 (en FCFA)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Niveau</th>
+            <th scope="col">Écolage</th>
+            <th scope="col">Frais d’inscription nouveaux élèves</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CI1-CI2</td>
+            <td>45 000</td>
+            <td>3 000</td>
+          </tr>
+          <tr>
+            <td>CP au CM1</td>
+            <td>45 000</td>
+            <td>3 000</td>
+          </tr>
+          <tr>
+            <td>CM2</td>
+            <td>50 000</td>
+            <td>4 000</td>
+          </tr>
+          <tr>
+            <td>6ème-4ème</td>
+            <td>60 000</td>
+            <td>4 000</td>
+          </tr>
+          <tr>
+            <td>3ème</td>
+            <td>65 000</td>
+            <td>4 000</td>
+          </tr>
+          <tr>
+            <td>2nde</td>
+            <td>70 000</td>
+            <td>6 000</td>
+          </tr>
+          <tr>
+            <td>1ère</td>
+            <td>75 000</td>
+            <td>6 000</td>
+          </tr>
+          <tr>
+            <td>Terminale</td>
+            <td>80 000</td>
+            <td>6 000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Règlement Intérieur</h2>
+      <p>Notre établissement est une institution privée laïque. Elle a pour mission d’assurer une formation intellectuelle et une éducation morale. Pour son bon fonctionnement, elle est dotée d’un règlement intérieur. À l’école primaire, ce règlement sera expliqué dès la rentrée. L’enseignant titulaire de classe l’explique aux enfants et transmet aux parents pour lecture et signature. Au collège et au lycée, les élèves et les parents doivent en prendre connaissance et signer.</p>
+
+      <h3>Conditions d’Admission</h3>
+      <p>Pour être admis au sein de l’établissement, l’élève doit remplir les conditions ci-après :</p>
+      <ul>
+        <li>Déposer un dossier scolaire comprenant :
+          <ul>
+            <li>Une copie légalisée de l’acte de naissance.</li>
+            <li>Une attestation scolaire.</li>
+            <li>Un certificat de scolarité.</li>
+            <li>Les bulletins pour le collège et le lycée.</li>
+            <li>Les relevés pour la 6ème, Seconde et Terminale.</li>
+          </ul>
+        </li>
+        <li>Après avis favorable du chef d’établissement, payer les droits d’inscriptions et la 1ère tranche.</li>
+      </ul>
+
+      <h3>Droit d’Inscription et Frais de Scolarité</h3>
+      <p>Les droits d’inscription et les frais de scolarité sont fixés en juillet. Ils font l’objet d’un affichage sur le panneau d’information. Ils peuvent être également consultés sur le site internet de l’établissement.</p>
+      <p>Les droits d’inscription sont dus et payables à chaque rentrée scolaire, et ne sont jamais remboursables. Passé un mois après la rentrée des classes, les frais de scolarité payés ne sont plus remboursables en cas de départ volontaire ou de renvoi de l’élève. Le non-paiement d’une tranche des frais de scolarité fait l’objet d’une rencontre avec les parents. Une décision sera prise à cette issue.</p>
+
+      <h3>Tenue Scolaire et Soins Corporels</h3>
+      <h4>La Tenue Scolaire</h4>
+      <p>Le port de l’uniforme scolaire de l’établissement est obligatoire. Les élèves veilleront à ce que leur tenue soit correcte, décente et sans fantaisie. Les vêtements doivent être propres et non déchirés.</p>
+      <h4>La Tenue de Sport</h4>
+      <p>Pour l’éducation physique et sportive, chaque élève doit avoir une tenue autre que l’uniforme scolaire. Cette tenue comprend pour garçons et filles :</p>
+      <ul>
+        <li>1 short de sport.</li>
+        <li>1 maillot de sport (tricot à manches courtes).</li>
+        <li>1 paire de chaussures de sport.</li>
+      </ul>
+      <p>La coupe des tenues de sport sera faite sans extravagance. Tenue disponible à la comptabilité pour les secondaires (I et II).</p>
+      <h4>Soins Corporels</h4>
+      <p>Chaque élève doit veiller à sa toilette. Il prend soin de ses habits et sous-vêtements. Les cheveux et les ongles seront propres et bien coupés.</p>
+
+      <h3>Discipline Générale</h3>
+      <p>Le Directeur est chargé de l’organisation, de la coordination, de la discipline générale de l’établissement. Tous les enseignants, le surveillant et les représentants de classe sont ses auxiliaires directs. Tous les élèves sont tenus de leur obéir. Tout manquement de respect à leur égard sera sanctionné.</p>
+      <p>Chaque élève aura un cahier de correspondance qui devra être signé par le parent ou le tuteur légal. Le Directeur, le surveillant et les enseignants y inscriront les remarques touchant la conduite et le travail de l’élève. Les parents à leur tour sont invités instamment à en prendre connaissance, à le signer et à inscrire leurs propres remarques.</p>
+
+      <h4>Horaires</h4>
+      <p>L’école fonctionne durant 5 jours dans la semaine du lundi au vendredi, le matin de 7h30 à 14h30, sauf l’après-midi de mercredi où les cours s’arrêtent à midi. Chaque journée de classe débute par le salut aux couleurs nationales. Les récréations sont organisées conformément aux instructions ministérielles en vigueur. Toutes les rentrées de classe se font en ordre.</p>
+
+      <h4>Absence et Retard</h4>
+      <p>Les élèves doivent participer à tous les cours de leur classe sans aucune exception. Seul le Directeur peut, pour des raisons très motivées, accorder la dispense d’une séance de cours. Pendant les heures de cours, comme pendant les heures d’études, des élèves ne peuvent quitter l’établissement sans autorisation de la Direction.</p>
+      <p>Aucun élève ne peut s’absenter de l’école sans motif valable et sans avis donné au préalable par ses parents ou tuteurs. Les représentants de classe ne sont pas habilités à autoriser leurs camarades à sortir hors de l’établissement. Tout élève qui se présente après la montée des couleurs est considéré comme retardataire.</p>
+      <p>Les élèves ont le devoir d’être toujours exacts et assidus à l’école, d’apprendre leurs leçons et de faire correctement et soigneusement leurs devoirs scolaires.</p>
+
+      <h4>Cas de Maladie</h4>
+      <p>Tout élève malade à l’école se fait conduire dans un centre médical muni du cahier de visite médicale qui sera visé par le consultant. Pour les cas d’urgence, l’établissement se charge de l’évacuation immédiate du malade au centre hospitalier le plus proche avant d’informer les parents.</p>
+
+      <h4>Déplacement des Élèves</h4>
+      <p>Les déplacements collectifs des élèves, s’ils sont nécessaires, se feront en rang sous la conduite d’un enseignant ou d’un adulte habilité. Pendant la récréation, les élèves se procureront des denrées alimentaires auprès des restauratrices habilitées par Efrato et le repas est pris à l’intérieur de l’établissement. Il leur est interdit de sortir de l’enceinte scolaire.</p>
+
+      <h4>Propreté/Dégradations</h4>
+      <p>Tous les élèves participent par équipes à l’entretien des infrastructures de l’établissement sous la responsabilité des maîtres ou titulaires de classe. Ils veilleront à ne jeter au sol ou dans les salles de classes ni papier, ni épluchures quelconques.</p>
+      <p>Tout élève est tenu de prendre soin du matériel (matériel didactique, de sport, d’agriculture…). Il prendra soin de ses cahiers et livres. Il est interdit d’écrire sur les murs, portes et fenêtres des bâtiments scolaires ni sur les tables-bancs. Tout élève qui se livrerait à ces dégradations sera passible de sanction proportionnelle à la gravité des dégâts et les parents seront responsables des dommages causés par leurs enfants.</p>
+
+      <h4>Comportement et Conduite</h4>
+      <p>Tout élève doit du respect à tout le personnel administratif et enseignant de l’établissement, aux restauratrices, à ses camarades et à toute personne étrangère à l’établissement. Les querelles (injures, bagarres…), les jeux brutaux, les jeux (à sous) avec pari ou enjeu, sont rigoureusement proscrits dans l’établissement et dans ses alentours.</p>
+      <p>Tout litige doit être porté au jugement de la Direction. Il est interdit aux élèves d’apporter au sein de l’établissement de la cigarette, des boissons alcoolisées, des documents étrangers aux activités habituelles de l’école, des postes radios, de téléphone portable, magnétophone ainsi que tout objet pouvant occasionner un accident (couteau, objet tranchant ou pointu…). Tout élève surpris en flagrant délit de fraude, de vol, de recel ou responsable d’une fraude ou d’un vol est traduit devant le conseil de discipline de l’établissement qui prend une décision. Il en est de même pour toute tentative de fraude ou de vol.</p>
+
+      <h4>Sanctions Disciplinaires</h4>
+      <p>Le manque de respect en général, les infractions au règlement intérieur, l’indiscipline entraînent une sanction proportionnée à leur gravité pouvant aller à l’exclusion définitive. Les élèves présents sont sous la responsabilité des enseignants. Ainsi, les retenues après les classes pour indiscipline ou pour leçons non sues se font sous la surveillance effective des maîtres, titulaires de la matière de la classe ou du surveillant. Le châtiment corporel est interdit.</p>
+
+      <h3>Étude</h3>
+      <p>Tous les cours dispensés dans l’établissement sont obligatoires. Tous les élèves doivent être présents aux cours et aux études de la première heure jusqu’à la dernière. En cas de retard dans les programmes, des cours de rattrapage peuvent être organisés en dehors des heures officielles avec l’accord du Directeur.</p>
+      <p>Tous les élèves sont tenus de participer aux exercices d’éducation physique et sportive. Les livrets de notes et les bulletins sont envoyés aux parents : ils les renseignent sur le travail et la conduite de leurs enfants.</p>
+
+      <h3>Divers</h3>
+      <h4>Activités</h4>
+      <p>Hors du cadre de la classe, diverses activités s’organisent pour permettre à chacun d’exercer ses dons personnels et manifester ses goûts et ses opinions : art dramatique (théâtre), musique, danses du pays et d’ailleurs, etc.</p>
+
+      <h4>Collaboration avec les Parents</h4>
+      <p>La collaboration est indispensable pour une éducation totale ; l’association des parents d’élèves est créée à cet effet. Lorsqu’un parent s’absente pour plusieurs jours, il doit le signaler à l’établissement et indiquer la personne responsable durant son absence.</p>
+      <p>Nous recommandons aux parents de répondre à l’invitation des directeurs pour une meilleure coordination de nos actions éducative et pédagogique. Une absence de collaboration peut entraîner la suspension de la scolarité afin de recréer les meilleures conditions de suivi. Les parents peuvent demander à être assistés par le président de l’association des parents d’élèves pour une meilleure médiation.</p>
+
+      <h4>Les Enseignants de Semaine</h4>
+      <p>Pour aider le directeur dans la mise en application du règlement, un service de semaine sera mis en place. Ce service est assuré par roulement des enseignants. Les attributions des enseignants de semaine sont les suivantes :</p>
+      <ul>
+        <li>Veiller au respect du règlement intérieur par les enseignants et les élèves.</li>
+        <li>S’assurer les sonneries pour les rentrées et les sorties des classes.</li>
+        <li>Surveiller les élèves pendant les récréations.</li>
+        <li>Veiller à la propreté de la concession scolaire.</li>
+        <li>Diriger les exercices de maintien et la montée des couleurs.</li>
+        <li>Veiller à la bonne présentation hygiénique des denrées alimentaires vendues aux élèves.</li>
+        <li>Tenir le journal de l’école.</li>
+      </ul>
+
+      <h3>Conclusion</h3>
+      <p>L’éducation est une œuvre qui exige la participation active des éducateurs et des éduqués. À cet effet, ce règlement aide à une prise de conscience des responsabilités et exige une mobilisation générale pour de bons résultats.</p>
+      <p><strong>Signature des parents</strong> ___________________________ <strong>Signature de l’élève</strong> ___________________________</p>
+
+      <h2>Politique de Confidentialité</h2>
+      <h3>Qui Sommes-Nous ?</h3>
+      <p>L’adresse de notre site est : <a href="https://www.efrato.com">https://www.efrato.com</a>.</p>
+
+      <h3>Commentaires</h3>
+      <p>Quand vous laissez un commentaire sur notre site, les données inscrites dans le formulaire de commentaire, ainsi que votre adresse IP et l’agent utilisateur de votre navigateur sont collectés pour nous aider à la détection des commentaires indésirables.</p>
+      <p>Une chaîne anonymisée créée à partir de votre adresse e-mail (également appelée hash) peut être envoyée au service Gravatar pour vérifier si vous utilisez ce dernier. Les clauses de confidentialité du service Gravatar sont disponibles ici : <a href="https://automattic.com/privacy/">https://automattic.com/privacy/</a>. Après validation de votre commentaire, votre photo de profil sera visible publiquement à côté de votre commentaire.</p>
+
+      <h3>Cookies</h3>
+      <p>Si vous déposez un commentaire sur notre site, il vous sera proposé d’enregistrer votre nom, adresse e-mail et site dans des cookies. C’est uniquement pour votre confort afin de ne pas avoir à saisir ces informations si vous déposez un autre commentaire plus tard. Ces cookies expirent au bout d’un an.</p>
+      <p>Si vous vous rendez sur la page de connexion, un cookie temporaire sera créé afin de déterminer si votre navigateur accepte les cookies. Il ne contient pas de données personnelles et sera supprimé automatiquement à la fermeture de votre navigateur.</p>
+      <p>Lorsque vous vous connecterez, nous mettrons en place un certain nombre de cookies pour enregistrer vos informations de connexion et vos préférences d’écran. La durée de vie d’un cookie de connexion est de deux jours, celle d’un cookie d’option d’écran est d’un an. Si vous cochez « Se souvenir de moi », votre cookie de connexion sera conservé pendant deux semaines. Si vous vous déconnectez de votre compte, le cookie de connexion sera effacé.</p>
+      <p>En modifiant ou en publiant une publication, un cookie supplémentaire sera enregistré dans votre navigateur. Ce cookie ne comprend aucune donnée personnelle. Il indique simplement l’ID de la publication que vous venez de modifier. Il expire au bout d’un jour.</p>
+
+      <h3>Contenu Embarqué Depuis d’Autres Sites</h3>
+      <p>Les articles de ce site peuvent inclure des contenus intégrés (par exemple des vidéos, images, articles…). Le contenu intégré depuis d’autres sites se comporte de la même manière que si le visiteur se rendait sur cet autre site.</p>
+      <p>Ces sites web pourraient collecter des données sur vous, utiliser des cookies, embarquer des outils de suivis tiers, suivre vos interactions avec ces contenus embarqués si vous disposez d’un compte connecté sur leur site web.</p>
+
+      <h3>Durées de Stockage de Vos Données</h3>
+      <p>Si vous laissez un commentaire, le commentaire et ses métadonnées sont conservés indéfiniment. Cela permet de reconnaître et approuver automatiquement les commentaires suivants au lieu de les laisser dans la file de modération.</p>
+      <p>Pour les comptes qui s’inscrivent sur notre site (le cas échéant), nous stockons également les données personnelles indiquées dans leur profil. Tous les comptes peuvent voir, modifier ou supprimer leurs informations personnelles à tout moment (à l’exception de leur identifiant). Les gestionnaires du site peuvent aussi voir et modifier ces informations.</p>
+
+      <h3>Les Droits Que Vous Avez Sur Vos Données</h3>
+      <p>Si vous avez un compte ou si vous avez laissé des commentaires sur le site, vous pouvez demander à recevoir un fichier contenant toutes les données personnelles que nous possédons à votre sujet, incluant celles que vous nous avez fournies. Vous pouvez également demander la suppression des données personnelles vous concernant. Cela ne prend pas en compte les données stockées à des fins administratives, légales ou pour des raisons de sécurité.</p>
+
+      <h3>Où Vos Données Sont Envoyées</h3>
+      <p>Les commentaires des visiteurs peuvent être vérifiés à l’aide d’un service automatisé de détection des commentaires indésirables.</p>
+
+      <p>Pour plus d’informations ou pour débuter le processus d’inscription, contactez-nous via notre adresse email  ou par téléphone au <a href="tel:+22871106709">+228 71 10 67 09</a>.</p>
+      <a href="{% url 'accueil' %}" class="btn">Retour à l’accueil</a>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-content">
+      <p>© 2025 EPL E.FRA.TO - Tous droits réservés. | <a href="tel:+22871106709">+228 71 10 67 09</a>  </p>
+    </div>
+  </footer>
+</body>
+</html>
